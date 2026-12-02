@@ -284,6 +284,21 @@ void main() {
       expect(layanan.beliDipanggil, 1);
     });
 
+    testWidgets('label paket Gratis mengikuti perubahan status Plus', (t) async {
+      final layanan = _LayananFake(produk: _paket);
+      await tampilkan(t, LanggananPage(cubit: LanggananCubit(layanan)));
+      expect(find.text('Gratis, paketmu sekarang'), findsOneWidget);
+
+      await layanan.beli(BasePlan.bulanan);
+      await t.pumpAndSettle();
+      expect(find.text('Gratis, paketmu sekarang'), findsNothing);
+      expect(find.text('Gratis'), findsOneWidget);
+
+      layanan.berakhir();
+      await t.pumpAndSettle();
+      expect(find.text('Gratis, paketmu sekarang'), findsOneWidget);
+    });
+
     testWidgets('produk gagal dimuat: "Langganan belum tersedia" dan hanya Kembali', (t) async {
       await tampilkan(t, LanggananPage(cubit: LanggananCubit(_LayananFake())));
       expect(find.text('Langganan belum tersedia'), findsOneWidget);

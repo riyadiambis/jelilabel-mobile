@@ -56,7 +56,7 @@ class _IsiLangganan extends StatelessWidget {
                       const SizedBox(height: Jarak.s16),
                       _KartuPlus(state: state, onPilih: cubit.pilih),
                       const SizedBox(height: Jarak.s16),
-                      const _KartuGratis(),
+                      _KartuGratis(plusAktif: state.plus),
                       const SizedBox(height: Jarak.s16),
                       const _KartuMaxFamily(),
                     ]),
@@ -231,14 +231,19 @@ class _PilihanHarga extends StatelessWidget {
 }
 
 class _KartuGratis extends StatelessWidget {
-  const _KartuGratis();
+  const _KartuGratis({required this.plusAktif});
+
+  final bool plusAktif;
 
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(Jarak.s16),
         decoration: BoxDecoration(color: Warna.permukaanRedup, borderRadius: BorderRadius.circular(16)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Gratis, paketmu sekarang', style: teksBadan(bobot: FontWeight.w800)),
+          Text(
+            plusAktif ? 'Gratis' : 'Gratis, paketmu sekarang',
+            style: teksBadan(bobot: FontWeight.w800),
+          ),
           const SizedBox(height: Jarak.s8),
           Text(
             '${AsupanState.kuotaGratisMingguan} pindai per minggu, tambah sampai ${AsupanState.kuotaIklanMingguanMaks} lewat video. Isi manual tanpa batas, semua fitur pantau, riwayat 7/30/90 hari.',
